@@ -1,47 +1,46 @@
-## Hi there 👋
 # David Parker
 
-Senior software engineer. I build full-stack web apps and review code for correctness,
-test quality and hidden regressions.
+Software engineer. I build full-stack web apps in NextJS TypeScript, mostly with Prisma,
+Postgres, Resend, Stripe, Redis and with AI coding agents.
 
-## Selected work
+## My agent setup
 
-- **[Roomkey](https://github.com/nexai2024/stros)** — Wi-Fi QR capture and repeat-booking
-  tools for small short-term rental hosts. Next.js App Router, Postgres + Prisma, Stripe,
-  Resend, iCal sync. [Your role in one phrase, e.g. "Design, build and review."]
-- **[ScamShield](https://github.com/nexai2024/scamshield)** — scam and fraud detection for
-  messages, emails and texts. Next.js 15, Clerk, Stripe billing, OpenAI analysis API,
-  browser extension. [Your role in one phrase.]
+I set up the agent before I set up the task. Every project keeps its agent config in the
+repo, next to the code:
+
+- Rules and skills live in `.claude/`, `.cursor/`, `.agents/` and `.devin/` — see
+  [Roomkey](https://github.com/nexai2024/stros) for an example (a Prisma skill, project
+  rules, the works).
+- The agent reads those files first, so the stack and the conventions are the same
+  whichever agent or model I run.
+- My daily drivers are Claude, Gemini, FreeLLMAPI, Greta. Design with Greta, scaffold and
+  first pass coding done by FreeLLMAPI with QA performed by Gemini or Claude and systems regression
+  done by Claude.
+
+How a change usually happens: I write the spec and the constraints, the agent writes the
+diff, I run the build and the typecheck and try the real flow, then I read the diff
+myself against the spec. Reading the diff is the last step and the smallest one — most
+of the work is in the setup and the checks.
+
+## Projects
+
+- **[Roomkey](https://github.com/nexai2024/stros)** — Wi-Fi QR capture and
+  repeat-booking tools for small short-term rental hosts. Next.js App Router, Postgres +
+  Prisma, Stripe, Resend, iCal sync. Built with the agent setup above checked in.
+- **[ScamShield](https://github.com/nexai2024/scamshield)** — scam and fraud checks for
+  messages, emails and texts. Next.js 15, Clerk, Stripe, OpenAI analysis API, browser
+  extension.
+- **[Vantage](https://github.com/nexai2024/ss-vantage)** - Evidence based ideation and SaaS
+  app market validation. From ideation to project plan under 1 app.
 - **[CreatorVault](https://github.com/nexai2024/CreatorVault-Marketplace)** — marketplace
   and license-key dashboard for digital creators. React + Vite, Express 5, Drizzle,
-  Postgres. Working prototype. [Your role in one phrase.]
-
-## How I work with AI coding agents
-
-I use [tools you actually use every day, e.g. Claude Code with Claude Opus 5.6, Cursor,
-Codex]. My repos keep the agent setup next to the code (for example `.claude/` and
-`.cursor/` in Roomkey).
-
-For every agent diff I ask:
-
-- Does it fix the general case, or only the example in the issue?
-- Did it make the tests pass by changing or weakening them?
-- Does it break an existing behavior or a stated constraint?
-- Can I name the input that fails if it is wrong?
-
-[Optional, only if true, one sentence: A recent catch: the agent [what it did]. I caught it
-by [how]. I added [what] so it cannot happen again.]
-
-## Code review samples
-
-- **[code-review-samples](https://github.com/nexai2024/code-review-samples)** — short
-  review write-ups (where, what, why, severity) and one small eval task with a rubric.
+  Postgres. Working prototype.
 
 ## Stack
 
 TypeScript · JavaScript · Python · Go · React · Next.js · Node · Express · Postgres ·
-Prisma · Drizzle · Stripe · Docker
+Prisma · Drizzle · Stripe
 
 ## Contact
 
-- LinkedIn: [your LinkedIn URL]
+- LinkedIn: https://linkedin.com/in/david-parker-solopreneur
